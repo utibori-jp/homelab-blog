@@ -8,7 +8,7 @@ keywords = ["homelab", "k3s", "ArgoCD", "GitOps", "Kubernetes"]
   avatar = ""
 
 [app]
-  title = "homelab blog"
+  title = "utibori lab"
 
 [header]
   [header.title]

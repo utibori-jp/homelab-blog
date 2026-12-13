@@ -3,7 +3,7 @@
 # See: https://gohugo.io/configuration/all/
 # -------------------------------------------------------------------------------------
 # website title (言語別に上書きされる)
-title = "homelab blog"
+title = "utibori lab"
 
 # Hostname (and path) to the root
 baseURL = "https://utibori-jp.github.io/homelab-blog/"
@@ -40,13 +40,13 @@ mainSections = ["posts"]
     weight = 1
     languageCode = "ja-JP"
     languageName = "日本語"
-    title = "homelab blog"
+    title = "utibori lab"
     [languages.ja.params]
       description = "自宅サーバ運用の記録"
   [languages.en]
     weight = 2
     languageCode = "en"
     languageName = "English"
-    title = "homelab blog"
+    title = "utibori lab"
     [languages.en.params]
       description = "Notes on operating a home server"

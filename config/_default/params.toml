@@ -66,13 +66,13 @@ issueTpl = "title=[BUG]%20{title}&body=|Field|Value|%0A|-|-|%0A|Title|{title}|%0
 # App icon config
 [app]
 # optional site title override for the app when added to an iOS home screen or Android launcher
-title = "FixIt"
+title = "utibori lab"
 # whether to omit favicon resource links
 noFavicon = false
 # modern SVG favicon to use in place of older style .png and .ico files
 svgFavicon = ""
 # Safari mask icon color
-iconColor = "#5bbad5"
+iconColor = ""
 # Windows v8-10 tile color
 tileColor = "#da532c"
 
@@ -145,7 +145,7 @@ mobileMode = "auto"
 # URL of the LOGO
 logo = ""
 # title name
-name = "🏠"
+name = "utibori lab"
 # you can add extra information before the name (HTML format is supported), such as icons
 pre = ""
 # you can add extra information after the name (HTML format is supported), such as icons
@@ -156,7 +156,7 @@ typeit = false
 # FixIt 0.2.12 | NEW Header subtitle config
 [header.subtitle]
 # subtitle name
-name = "自宅サーバ運用の記録"
+name = ""
 # whether to use typeit animation for subtitle name
 typeit = false
 
@@ -194,7 +194,7 @@ license = ""
 
 # FixIt 0.3.0 | NEW whether to show Hugo and theme info
 [footer.powered]
-enable = true
+enable = false
 hugoLogo = true
 themeLogo = true
 
