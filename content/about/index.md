@@ -20,6 +20,11 @@ math:
 - **Certifications**: AWS DVA, SAA, SCS, ANS, 応用情報技術者（AP）
 - **GitHub**: [utibori-jp](https://github.com/utibori-jp)
 
+## Writing Elsewhere
+
+- [フューチャー技術ブログ](https://future-architect.github.io/authors/%E5%86%85%E5%A0%80%E8%88%AA%E8%BC%9D/)
+- [Qiita](https://qiita.com/utibori-jp)
+
 
 ## Interests / Topics
 
