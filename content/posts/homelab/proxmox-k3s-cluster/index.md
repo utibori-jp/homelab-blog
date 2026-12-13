@@ -54,36 +54,9 @@ Homelabって興味はあるけど色々ありすぎて手が出ない、とい�
 
 MiniPC上ではProxmoxがOSとして動いていて、その上にUbuntu ServerのVMが3台乗っかっている。このVM3台で、K3sクラスタを構成している。
 
-{{< mermaid >}}
-graph TD
-    subgraph home["🏠 自宅ネットワーク 192.168.0.0/24"]
-        Router["ルータ"]
-        subgraph laptop["ノートPC"]
-            TF["Terraform<br/>(bpg/proxmox)"]
-        end
-        subgraph minipc["MiniPC (RAM 32GB)"]
-            PVE["Proxmox VE 9.x<br/>192.168.0.100"]
-            subgraph sdn["Proxmox SDN: k8sVnet (10.10.0.0/24, SNAT)"]
-                M["home-lab-1 (master)<br/>10.10.0.11<br/>4core / 6GB / 64GB"]
-                W1["home-lab-2 (worker)<br/>10.10.0.12"]
-                W2["home-lab-3 (worker)<br/>10.10.0.13"]
-            end
-        end
-    end
-    Router --- laptop
-    Router --- PVE
-    PVE -. "SDN gateway 10.10.0.1" .- M
-    M --- W1
-    M --- W2
-    TF -.->|VM作成 / cloud-init| sdn
+{{< diagram src="architecture-ja.svg" >}}
 
-    classDef hw fill:#fde2c4,stroke:#e08a3c,color:#333
-    classDef net fill:#d6e8fb,stroke:#4a90d9,color:#333
-    class laptop,minipc hw
-    class home,sdn net
-{{< /mermaid >}}
-
-図にすると入れ子が多くて少しごちゃっとしているが、外側から順に見ていくとシンプルだ。いちばん外が家のネットワーク(192.168.0.0/24)で、そこにノートPCとMiniPCがぶら下がっている。MiniPCの中ではProxmoxが動いていて、さらにその内側に、Proxmox SDNで切った隔離ネットワーク(10.10.0.0/24)がある。K3sの3ノードはこの隔離ネットの中にいて、外とはSDNのgateway(10.10.0.1)経由でやりとりする、という構造だ。
+入れ子になっているので、外側から順に見ていくと分かりやすい。いちばん外が家のネットワーク(192.168.0.0/24)で、そこにノートPCとMiniPCがぶら下がっている。MiniPCの中ではProxmoxが動いていて、さらにその内側に、Proxmox SDNで切った隔離ネットワーク(10.10.0.0/24)がある。K3sの3ノードはこの隔離ネットの中にいて、外とはSDNのgateway(10.10.0.1)経由でやりとりする、という構造だ。
 
 個人的なこだわりポイントは2つある。
 1. VMはTemplate + TerraformでIaC化する

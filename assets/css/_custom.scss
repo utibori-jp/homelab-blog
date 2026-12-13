@@ -107,6 +107,7 @@
   .panel { fill: var(--dg-panel); stroke: var(--dg-panel-line); }
   .node { fill: var(--dg-node); stroke: var(--dg-node-line); stroke-width: 1.2; }
   .hl { fill: var(--dg-accent-soft); stroke: var(--dg-accent); stroke-width: 1.5; }
+  .hw { fill: var(--dg-alt-soft); stroke: var(--dg-alt); stroke-width: 1.5; }
   .panel-dashed { fill: none; stroke: var(--dg-node-line); stroke-dasharray: 5 4; }
   .note { fill: var(--dg-panel); stroke: var(--dg-panel-line); }
   .lifeline { stroke: var(--dg-panel-line); stroke-width: 1.2; stroke-dasharray: 4 4; }

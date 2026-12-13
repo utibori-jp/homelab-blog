@@ -1,0 +1,63 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 426" role="img" aria-label="The home network holds the router, the laptop and the MiniPC. Inside Proxmox VE on the MiniPC, Proxmox SDN carves out 10.10.0.0/24, where the three K3s nodes live and reach the outside through gateway 10.10.0.1. Terraform on the laptop creates the VMs.">
+  <defs>
+    <marker id="pke-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="m-link" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Home network -->
+  <rect class="panel" x="10" y="10" width="800" height="406" rx="12"/>
+  <text class="t-panel" x="26" y="34">Home network <tspan class="role" dx="4">192.168.0.0/24</tspan></text>
+
+  <!-- Router and its links -->
+  <path class="link" d="M120,160 V63 H448"/>
+  <line class="link" x1="520" y1="86" x2="520" y2="134"/>
+  <rect class="node" x="450" y="40" width="140" height="46" rx="6"/>
+  <text class="t-title" x="520" y="68">Router</text>
+
+  <!-- Laptop -->
+  <rect class="hw" x="30" y="160" width="180" height="102" rx="8"/>
+  <text class="t-panel" x="46" y="184">Laptop</text>
+  <rect class="node" x="46" y="198" width="148" height="50" rx="6"/>
+  <text class="t-title" x="120" y="219">Terraform</text>
+  <text class="t-mono" x="120" y="237">bpg/proxmox</text>
+
+  <!-- MiniPC > Proxmox VE > SDN -->
+  <rect class="hw" x="250" y="110" width="540" height="296" rx="10"/>
+  <text class="t-panel" x="266" y="132">MiniPC <tspan class="role" dx="4">RAM 32GB</tspan></text>
+
+  <rect class="node" x="266" y="146" width="508" height="244" rx="8"/>
+  <text class="t-panel" x="282" y="172">Proxmox VE 9.x</text>
+
+  <rect class="hl" x="282" y="214" width="476" height="160" rx="8"/>
+  <text class="t-panel" x="298" y="242">Proxmox SDN (k8sVnet)</text>
+  <text class="t-mono" x="742" y="242" style="text-anchor:end">10.10.0.0/24 · SNAT</text>
+
+  <!-- Traffic path: router -> Proxmox host -> SDN gateway -> master -->
+  <line class="link" x1="520" y1="158" x2="520" y2="202"/>
+  <line class="link" x1="520" y1="226" x2="520" y2="264"/>
+  <rect class="node" x="455" y="135" width="130" height="22" rx="11"/>
+  <text class="t-mono" x="520" y="150">192.168.0.100</text>
+  <rect class="node" x="455" y="203" width="130" height="22" rx="11"/>
+  <text class="t-mono" x="520" y="218">gw 10.10.0.1</text>
+
+  <!-- K3s nodes -->
+  <line class="link" x1="426" y1="308" x2="455" y2="308"/>
+  <line class="link" x1="585" y1="308" x2="614" y2="308"/>
+  <rect class="node" x="296" y="266" width="130" height="84" rx="6"/>
+  <text class="t-title" x="361" y="290">home-lab-2</text>
+  <text class="t-sub" x="361" y="310">worker</text>
+  <text class="t-mono" x="361" y="330">10.10.0.12</text>
+  <rect class="node" x="455" y="266" width="130" height="84" rx="6"/>
+  <text class="t-title" x="520" y="290">home-lab-1</text>
+  <text class="t-data" x="520" y="310">master</text>
+  <text class="t-mono" x="520" y="330">10.10.0.11</text>
+  <rect class="node" x="614" y="266" width="130" height="84" rx="6"/>
+  <text class="t-title" x="679" y="290">home-lab-3</text>
+  <text class="t-sub" x="679" y="310">worker</text>
+  <text class="t-mono" x="679" y="330">10.10.0.13</text>
+
+  <!-- Terraform creates the VMs -->
+  <path class="trust" d="M120,248 V318 H280" marker-end="url(#pke-arrow)"/>
+  <text class="t-sub t-left" x="128" y="310">create VMs / cloud-init</text>
+</svg>
