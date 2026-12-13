@@ -1,0 +1,89 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Public bodies such as the Population Register, the Tax Board, the health information system and the state portal, and private companies such as banks and telecoms, connect around X-Road and exchange data.">
+  <defs>
+    <marker id="xoe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="m-link" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Hub halo -->
+  <circle class="halo" cx="380" cy="215" r="86"/>
+
+  <!-- Spokes -->
+  <line class="link" x1="332" y1="167" x2="280" y2="115" marker-start="url(#xoe-arrow)" marker-end="url(#xoe-arrow)"/>
+  <line class="link" x1="428" y1="167" x2="480" y2="115" marker-start="url(#xoe-arrow)" marker-end="url(#xoe-arrow)"/>
+  <line class="link" x1="448" y1="215" x2="547" y2="215" marker-start="url(#xoe-arrow)" marker-end="url(#xoe-arrow)"/>
+  <line class="link" x1="428" y1="263" x2="480" y2="315" marker-start="url(#xoe-arrow)" marker-end="url(#xoe-arrow)"/>
+  <line class="link" x1="332" y1="263" x2="280" y2="315" marker-start="url(#xoe-arrow)" marker-end="url(#xoe-arrow)"/>
+  <line class="link" x1="312" y1="215" x2="213" y2="215" marker-start="url(#xoe-arrow)" marker-end="url(#xoe-arrow)"/>
+
+  <!-- Hub -->
+  <circle class="hl" cx="380" cy="215" r="66"/>
+  <text class="t-title" x="380" y="211">X-Road (X-tee)</text>
+  <text class="t-sub" x="380" y="230">Data exchange layer</text>
+
+  <!-- Top-left: population register (public) -->
+  <rect class="node" x="145" y="48" width="200" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="171" cy="80" r="16"/>
+  <g class="icon-pub">
+    <circle cx="171" cy="76" r="3.5"/>
+    <path d="M165,87 a6,6 0 0 1 12,0"/>
+  </g>
+  <text class="t-title t-left" x="195" y="76">Population Register</text>
+  <text class="t-sub t-left" x="195" y="94">Rahvastikuregister</text>
+
+  <!-- Top-right: tax and customs board (public) -->
+  <rect class="node" x="415" y="48" width="200" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="441" cy="80" r="16"/>
+  <g class="icon-pub">
+    <rect x="436" y="73" width="10" height="14" rx="1"/>
+    <path d="M438.5,77.5 h5 M438.5,81 h5 M438.5,84.5 h3"/>
+  </g>
+  <text class="t-title t-left" x="465" y="76">Tax Board</text>
+  <text class="t-sub t-left" x="465" y="94">Maksu- ja Tolliamet</text>
+
+  <!-- Right: health information system (public) -->
+  <rect class="node" x="550" y="183" width="200" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="576" cy="215" r="16"/>
+  <g class="icon-pub icon-bold">
+    <path d="M576,209 v12 M570,215 h12"/>
+  </g>
+  <text class="t-title t-left" x="600" y="211">Health Info System</text>
+  <text class="t-sub t-left" x="600" y="229">Tervise infosüsteem</text>
+
+  <!-- Bottom-right: state portal (public) -->
+  <rect class="node" x="415" y="318" width="200" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="441" cy="350" r="16"/>
+  <g class="icon-pub">
+    <rect x="434" y="344" width="14" height="10" rx="1.5"/>
+    <path d="M438,357 h6"/>
+  </g>
+  <text class="t-title t-left" x="465" y="346">State Portal</text>
+  <text class="t-sub t-left" x="465" y="364">eesti.ee</text>
+
+  <!-- Bottom-left: telecom operators (private) -->
+  <rect class="node" x="145" y="318" width="200" height="64" rx="8"/>
+  <circle class="icon-bg-priv" cx="171" cy="350" r="16"/>
+  <g class="icon-priv">
+    <path d="M171,349 v8"/>
+    <path d="M167,344 a5.5,5.5 0 0 0 0,8 M175,344 a5.5,5.5 0 0 1 0,8"/>
+    <circle cx="171" cy="348" r="1.2"/>
+  </g>
+  <text class="t-title t-left" x="195" y="346">Telecoms</text>
+  <text class="t-sub t-left" x="195" y="364">Telia, Elisa, etc.</text>
+
+  <!-- Left: banks (private) -->
+  <rect class="node" x="10" y="183" width="200" height="64" rx="8"/>
+  <circle class="icon-bg-priv" cx="36" cy="215" r="16"/>
+  <g class="icon-priv">
+    <path d="M29,212 L36,207 L43,212 z"/>
+    <path d="M31,214 v6 M36,214 v6 M41,214 v6 M29,222 h14"/>
+  </g>
+  <text class="t-title t-left" x="60" y="211">Banks</text>
+  <text class="t-sub t-left" x="60" y="229">Swedbank, SEB, etc.</text>
+
+  <!-- Legend -->
+  <circle class="icon-bg-pub" cx="290" cy="414" r="6"/>
+  <text class="t-sub t-left" x="302" y="418">Public sector</text>
+  <circle class="icon-bg-priv" cx="410" cy="414" r="6"/>
+  <text class="t-sub t-left" x="422" y="418">Private sector</text>
+</svg>

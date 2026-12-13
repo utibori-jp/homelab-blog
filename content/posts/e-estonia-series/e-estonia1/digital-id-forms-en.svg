@@ -1,0 +1,42 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" role="img" aria-label="The ID card keeps the private key on its IC chip and Mobile-ID on the SIM card. Smart-ID splits the key and keeps one half on the phone and the other on a server. All forms have two key pairs, for authentication and signing.">
+  <line class="divider" x1="275" y1="24" x2="275" y2="232"/>
+  <line class="divider" x1="545" y1="24" x2="545" y2="232"/>
+
+  <!-- ID card -->
+  <text class="t-title" x="140" y="40">ID card</text>
+  <rect class="node" x="80" y="80" width="120" height="76" rx="8"/>
+  <rect class="hl" x="94" y="100" width="32" height="26" rx="4"/>
+  <g class="key"><circle cx="104" cy="113" r="3.5"/><path d="M107.5,113 h11 M115,113 v3.5 M118,113 v3"/></g>
+  <path class="deco" d="M138,106 h46 M138,116 h34 M94,140 h90"/>
+  <text class="t-data" x="140" y="205">Key on the IC chip</text>
+  <text class="t-sub" x="140" y="224">Needs a card reader</text>
+
+  <!-- Mobile-ID -->
+  <text class="t-title" x="410" y="40">Mobile-ID</text>
+  <rect class="node" x="378" y="62" width="64" height="116" rx="10"/>
+  <path class="deco" d="M400,73 h20"/>
+  <path class="hl" d="M394,112 h24 l8,8 v22 h-32 z"/>
+  <g class="key"><circle cx="402" cy="128" r="3.5"/><path d="M405.5,128 h11 M413,128 v3.5 M416,128 v3"/></g>
+  <text class="t-data" x="410" y="205">Key on the SIM card</text>
+  <text class="t-sub" x="410" y="224">Just a phone number</text>
+
+  <!-- Smart-ID -->
+  <text class="t-title" x="680" y="40">Smart-ID</text>
+  <rect class="node" x="592" y="62" width="64" height="116" rx="10"/>
+  <path class="deco" d="M614,73 h20"/>
+  <rect class="hl" x="606" y="108" width="36" height="26" rx="4"/>
+  <g class="key"><circle cx="618" cy="121" r="3.5"/><path d="M621.5,121 h6"/></g>
+  <rect class="node" x="706" y="76" width="66" height="88" rx="6"/>
+  <path class="deco" d="M716,88 h46 M716,150 h46"/>
+  <rect class="hl" x="721" y="108" width="36" height="26" rx="4"/>
+  <g class="key"><path d="M729,121 h12 M737,121 v3.5 M740,121 v3"/></g>
+  <line class="trust" x1="658" y1="121" x2="704" y2="121"/>
+  <text class="t-sub" x="624" y="194">Phone</text>
+  <text class="t-sub" x="739" y="180">Server</text>
+  <text class="t-data" x="680" y="205">Split: phone + server</text>
+  <text class="t-sub" x="680" y="224">Neither half can sign alone</text>
+
+  <!-- Shared: two key pairs -->
+  <rect class="panel" x="20" y="246" width="780" height="40" rx="8"/>
+  <text x="410" y="271">All forms have two key pairs: authentication (PIN1) and signing (PIN2)</text>
+</svg>
