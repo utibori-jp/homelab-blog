@@ -8,8 +8,8 @@ aliases:
 author:
   name: ""
   link: ""
-description: "自宅サーバ運用の記録を残すためにブログを始めた"
-keywords: ["hugo", "fixit", "homelab"]
+description: "いろいろ触ってみたことの軌跡を残すために、utibori labというブログを始めました。名前の由来と、ここで書いていくことについて。"
+keywords: ["utibori-lab", "yak-shaving"]
 license: ""
 comment: false
 weight: 0
@@ -21,7 +21,7 @@ hiddenFromHomePage: false
 hiddenFromSearch: false
 hiddenFromRss: false
 hiddenFromRelated: false
-summary: "自宅サーバ運用の記録を残すためにブログを始めた。Hugo と FixIt テーマ、GitHub Pages で構築。"
+summary: "いろいろ触ってみたことの軌跡を残すために、utibori labというブログを始めました。"
 resources:
 featuredImage: ""
 featuredImagePreview: ""
@@ -36,24 +36,25 @@ repost:
   enable: false
   url: ""
 ---
-# 自宅サーバ運用記録
 
-## 環境
+## はじめに
 
-Proxmox 上に k3s クラスタを組み、ArgoCD による GitOps でアプリを管理している。Tailscale 経由で外からアクセスしている。
+私はわりと何にでも興味を持つタイプで、気になったものがあるとすぐに触ってみたくなります。しかし、資格や称号のようにかたちに残るものでない限り、それらの記録はどこにも残りません。
 
-- k3s v1.34.3、3 ノード構成
-- ArgoCD v3.3.0 で App-of-Apps パターン
-- Tailscale Operator で Ingress を tailnet 公開
-- Longhorn で永続ストレージ
+そこで、やってみたことを置いておける場所が欲しくなって、このブログを始めました。
 
-## このブログの構成
+## utibori labについて
 
-- Hugo v0.160.1 extended
-- テーマは FixIt を Hugo Modules 経由で取得
-- GitHub Pages でホスティング、GitHub Actions で自動デプロイ
+このブログは、私が興味を持ってやってみたことの軌跡を残していく場所です。個人の実験ノートのようなものなので、labと付けました。白衣は着ていません。
 
-## 書く予定のもの
+utiboriは私の名前で、ローマ字で正しく書くとuchiboriです。昔githubでアカウントを作ろうと思ったときに、uchiboriが使えず、しかたなくutiboriで登録しました。そのまま使い続けていたら、いつのまにか愛着がわいてしまい、ネット上の自分のアイデンティティとして、utiboriを使い続けています。
 
-- 構築で詰まった点について
-- 構築及び運用での学び
+ちなみに、アイコンの動物はヤクです。英語にはyak shaving（ヤクの毛刈り）という言い回しがあって、本来やりたいことの前に、その準備のための準備のような横道の作業にはまり込んでいく様子を指します。何かしようとしたときに、それをするためにさらに別のことに興味が湧いて、気づいたら最初とは全然違うことをしてることがよくあり、そこと重なるなと気に入っています。
+
+このブログで書くことのジャンルは特に決めていません。自宅サーバを運用しているので、それの話が中心になってくるかなと思っています。
+
+## さいごに
+
+私については、[About](/about/)にまとめています。
+
+何かしたときの細かい手順や、デバッグなんかは、今時わざわざ手順を僕が残さなくても全部AIがやってくれるので、そうではなく読み物として面白いものを目指していきたいと思っています。ヤクの毛刈りにお付き合いいただければ幸いです。
