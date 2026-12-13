@@ -1,0 +1,54 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" role="img" aria-label="共通番号で連携すると機関同士が直接突き合わせできるが、機関別符号では機関同士を結ぶ線がなくなり、必ず情報提供ネットワークシステムを通る。">
+  <defs>
+    <marker id="jc-alt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-alt" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="jc-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-data" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Left: common number -->
+  <rect class="panel" x="10" y="10" width="390" height="300" rx="10"/>
+  <text class="t-panel" x="26" y="36">共通番号で連携する場合</text>
+
+  <line class="risk" x1="145" y1="119" x2="72" y2="240" marker-start="url(#jc-alt)" marker-end="url(#jc-alt)"/>
+  <line class="risk" x1="265" y1="119" x2="338" y2="240" marker-start="url(#jc-alt)" marker-end="url(#jc-alt)"/>
+  <line class="risk" x1="152" y1="270" x2="258" y2="270" marker-start="url(#jc-alt)" marker-end="url(#jc-alt)"/>
+  <text class="t-alt" x="205" y="186">番号で直接突き合わせ</text>
+
+  <rect class="node" x="145" y="62" width="120" height="56" rx="6"/>
+  <text class="t-title" x="205" y="86">年金機構</text>
+  <text class="t-mono" x="205" y="104">番号 1234…</text>
+  <rect class="node" x="30" y="242" width="120" height="56" rx="6"/>
+  <text class="t-title" x="90" y="266">自治体</text>
+  <text class="t-mono" x="90" y="284">番号 1234…</text>
+  <rect class="node" x="260" y="242" width="120" height="56" rx="6"/>
+  <text class="t-title" x="320" y="266">税務署</text>
+  <text class="t-mono" x="320" y="284">番号 1234…</text>
+
+  <!-- Right: per-organization codes -->
+  <rect class="panel" x="420" y="10" width="390" height="300" rx="10"/>
+  <text class="t-panel" x="436" y="36">機関別符号で連携する場合（日本）</text>
+
+  <line class="ghost" x1="555" y1="119" x2="482" y2="240"/>
+  <line class="ghost" x1="675" y1="119" x2="748" y2="240"/>
+  <line class="ghost" x1="562" y1="270" x2="668" y2="270"/>
+  <path class="cross" d="M512,173 l10,10 M522,173 l-10,10"/>
+  <path class="cross" d="M708,173 l10,10 M718,173 l-10,10"/>
+  <path class="cross" d="M610,265 l10,10 M620,265 l-10,10"/>
+
+  <line class="data" x1="615" y1="119" x2="615" y2="158" marker-start="url(#jc-data)" marker-end="url(#jc-data)"/>
+  <line class="data" x1="572" y1="207" x2="532" y2="240" marker-start="url(#jc-data)" marker-end="url(#jc-data)"/>
+  <line class="data" x1="658" y1="207" x2="698" y2="240" marker-start="url(#jc-data)" marker-end="url(#jc-data)"/>
+
+  <rect class="hl" x="550" y="160" width="130" height="46" rx="6"/>
+  <text class="t-title" x="615" y="180">情報提供NW</text>
+  <text class="t-sub" x="615" y="196">符号を変換・記録</text>
+
+  <rect class="node" x="555" y="62" width="120" height="56" rx="6"/>
+  <text class="t-title" x="615" y="86">年金機構</text>
+  <text class="t-data" x="615" y="104">符号A</text>
+  <rect class="node" x="440" y="242" width="120" height="56" rx="6"/>
+  <text class="t-title" x="500" y="266">自治体</text>
+  <text class="t-data" x="500" y="284">符号B</text>
+  <rect class="node" x="670" y="242" width="120" height="56" rx="6"/>
+  <text class="t-title" x="730" y="266">税務署</text>
+  <text class="t-data" x="730" y="284">符号C</text>
+</svg>

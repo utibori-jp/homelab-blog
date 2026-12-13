@@ -70,26 +70,7 @@ e-Estoniaは実は特定のシステムやサービスの名前ではない。�
 
 この原則を技術的に成立させるには、大きく2つの道がある。各機関のデータを一箇所に集めた中央データベースを作るか、あるいは各機関がデータを持ったまま相互に参照し合える仕組みを作るか、である。エストニアが選んだのは後者だった。各省庁・各サービスはそれぞれ独自にデータを保持し続け、必要なときにだけ、データ連携基盤である X-Road を通じて他機関のデータを取りに行く。全国民のデータを一箇所に集めた巨大なデータベースは存在しない。図では以下の通り。
 
-{{< mermaid >}}
----
-config:
-  flowchart:
-    wrappingWidth: 500
----
-graph TB
-    RR[("人口登録簿<br/>rahvastikuregister")] <--> XR
-    TAX[("税務庁<br/>Maksuamet")] <--> XR
-    HEALTH[("医療情報システム")] <--> XR
-    XR{{"X-Road（X-tee）<br/>データ連携基盤"}}
-    XR <--> BANK[("銀行")]
-    XR <--> TELCO[("通信事業者")]
-    XR <--> PORTAL[("国のポータル<br/>eesti.ee")]
-
-    classDef org fill:#d6e8fb,stroke:#4a90d9,color:#333
-    classDef core fill:#ded5f7,stroke:#6b4fbb,color:#333
-    class RR,TAX,HEALTH,BANK,TELCO,PORTAL org
-    class XR core
-{{< /mermaid >}}
+{{< diagram src="x-road-overview.svg" >}}
 
 以下で主要な概念について説明していく。
 
@@ -101,49 +82,7 @@ graph TB
 
 この構造を描き起こしたのが次の図である。①から⑥までの番号は、機関Aが機関Bにデータを照会し、結果を受け取るまでの流れを追っている。点線のほうはデータではなく、そのやり取りを成り立たせている信頼関係を表している。登場する要素を順に見ていきたい。
 
-{{< mermaid >}}
----
-config:
-  flowchart:
-    wrappingWidth: 500
----
-graph TB
-    CS["Central Server<br/>global configuration<br/>（信頼できる機関・SS・CAの名簿）"]
-
-    subgraph consumer["機関A（Service Consumer）"]
-        direction TB
-        CAPP["業務システム"]
-        CSS["Security Server<br/>電子署名・タイムスタンプ付与<br/>message log"]
-        CAPP <-->|"① 照会 / ⑥ 結果"| CSS
-    end
-
-    subgraph provider["機関B（Service Provider）"]
-        direction TB
-        PSS["Security Server<br/>署名検証・アクセス権チェック<br/>message log"]
-        PDB[("業務DB")]
-        PSS <-->|"③ 取得 / ④ 応答"| PDB
-    end
-
-    CSS <==>|"② リクエスト<br/>⑤ レスポンス<br/>相互TLS認証で直接"| PSS
-
-    TS["Trust Services<br/>CA・タイムスタンプ局"]
-
-    CS -.->|"署名付きで配布<br/>各SSにキャッシュ"| CSS
-    CS -.-> PSS
-    CSS -.->|"証明書・時刻の確認"| TS
-    PSS -.-> TS
-
-    classDef org fill:#d6e8fb,stroke:#4a90d9,color:#333
-    classDef ss fill:#ded5f7,stroke:#6b4fbb,color:#333
-    classDef trust fill:#e0e0e0,stroke:#777,color:#333
-    classDef db fill:#fde2c4,stroke:#e08a3c,color:#333
-    classDef area fill:#f7f7f7,stroke:#bbb,color:#333
-    class CAPP org
-    class CSS,PSS ss
-    class CS,TS trust
-    class PDB db
-    class consumer,provider area
-{{< /mermaid >}}
+{{< diagram src="x-road-architecture.svg" >}}
 
 これを実現しているのが Security Server である。X-Road に参加する各機関は、自分のシステムの手前に Security Server と呼ばれるコンポーネントをサイドカーのように立てる。あるサービスが他機関のデータを欲しいとき、リクエストは自分の Security Server を経由して相手機関の Security Server へ直接届く。国が一本の太いパイプを提供しているのではなく、各機関が自前で立てた Security Server 同士が網の目状につながっているのが X-Road の実体である。
 
@@ -158,6 +97,8 @@ e-Estoniaが紹介されるとき、ほぼ必ず出てくる売り文句があ�
 
 画面の正体は、[Andmejälgija](https://github.com/e-gov/AJ)（データ追跡）という別の仕組みである。各登録簿が、自分のシステムの中で起きた個人データの処理を findUsage という標準サービスとして X-Road 上に公開し、国のポータル [eesti.ee](https://www.eesti.ee/en) は、本人がページを開いたときにそれぞれへ問い合わせて、返ってきた結果を保存せずそのまま表示する。ここでも、全国民分の閲覧履歴を集めた巨大なログDBは存在しない。「集めず、必要なときだけ取りに行く」という X-Road の原則が、透明性の仕組みにもそのまま使われている。正当な理由のないアクセスは、この画面をきっかけに摘発の対象になる。実際、結婚を控えた相手の記録を覗いた警官や、近所の人に頼まれて救急車の出動理由を調べた医療関係者が、いずれも発覚して罰金を科されている。
 
+{{< diagram src="andmejalgija.svg" >}}
+
 {{< /admonition >}}
 
 #### デジタルID
@@ -167,6 +108,8 @@ e-Estoniaが紹介されるとき、ほぼ必ず出てくる売り文句があ�
 技術的な中身は共通していて、いずれも公開鍵暗号（PKI）に基づいている。各人には認証用と署名用の2つの鍵ペアが割り当てられ、認証にはPIN1、電子署名にはPIN2という別々の暗証番号を使う。ログインする行為と、書類に「ハンコを押す」行為とが、鍵のレベルできちんと分離されているイメージである。
 
 3形態の違いは、この秘密鍵をどこに置くかにある。物理IDカードは鍵をカード内のICチップに格納するため、利用には専用のカードリーダーが要る。Mobile-IDは鍵をSIMカードに載せることで、カードリーダーなしに電話番号だけで認証・署名ができる。Smart-IDは、SIMにすら依存しない。秘密鍵を2つに分割し、片方を利用者のスマホ、もう片方をサーバ側に置くことで、どちらか一方だけでは署名を完成できない仕組み（split-key方式）になっている。この方式はthreshold暗号に基づいており、EUの[eIDAS規則](https://digital-strategy.ec.europa.eu/en/policies/eidas-regulation)の下で最高水準の署名手段である適格署名生成装置（QSCD）としても認定されている。物理カードは今も身分証として存在しているが、日常的な認証手段としては後発の2つに置き換わっている。
+
+{{< diagram src="digital-id-forms.svg" >}}
 
 非居住者向けにも、デジタルIDを発行する制度があり、e-Residencyと呼ばれる。
 

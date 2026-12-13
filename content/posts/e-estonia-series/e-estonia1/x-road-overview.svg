@@ -1,0 +1,89 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="人口登録簿、税務庁、医療情報システム、国のポータルといった公的機関と、銀行・通信事業者といった民間企業が、X-Roadを囲むように接続し、データをやり取りしている。">
+  <defs>
+    <marker id="xo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="m-link" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Hub halo -->
+  <circle class="halo" cx="380" cy="215" r="86"/>
+
+  <!-- Spokes -->
+  <line class="link" x1="332" y1="167" x2="280" y2="115" marker-start="url(#xo-arrow)" marker-end="url(#xo-arrow)"/>
+  <line class="link" x1="428" y1="167" x2="480" y2="115" marker-start="url(#xo-arrow)" marker-end="url(#xo-arrow)"/>
+  <line class="link" x1="448" y1="215" x2="557" y2="215" marker-start="url(#xo-arrow)" marker-end="url(#xo-arrow)"/>
+  <line class="link" x1="428" y1="263" x2="480" y2="315" marker-start="url(#xo-arrow)" marker-end="url(#xo-arrow)"/>
+  <line class="link" x1="332" y1="263" x2="280" y2="315" marker-start="url(#xo-arrow)" marker-end="url(#xo-arrow)"/>
+  <line class="link" x1="312" y1="215" x2="203" y2="215" marker-start="url(#xo-arrow)" marker-end="url(#xo-arrow)"/>
+
+  <!-- Hub -->
+  <circle class="hl" cx="380" cy="215" r="66"/>
+  <text class="t-title" x="380" y="211">X-Road（X-tee）</text>
+  <text class="t-sub" x="380" y="230">データ連携基盤</text>
+
+  <!-- Top-left: population register (public) -->
+  <rect class="node" x="155" y="48" width="180" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="181" cy="80" r="16"/>
+  <g class="icon-pub">
+    <circle cx="181" cy="76" r="3.5"/>
+    <path d="M175,87 a6,6 0 0 1 12,0"/>
+  </g>
+  <text class="t-title t-left" x="205" y="76">人口登録簿</text>
+  <text class="t-sub t-left" x="205" y="94">Rahvastikuregister</text>
+
+  <!-- Top-right: tax and customs board (public) -->
+  <rect class="node" x="425" y="48" width="180" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="451" cy="80" r="16"/>
+  <g class="icon-pub">
+    <rect x="446" y="73" width="10" height="14" rx="1"/>
+    <path d="M448.5,77.5 h5 M448.5,81 h5 M448.5,84.5 h3"/>
+  </g>
+  <text class="t-title t-left" x="475" y="76">税務庁</text>
+  <text class="t-sub t-left" x="475" y="94">Maksu- ja Tolliamet</text>
+
+  <!-- Right: health information system (public) -->
+  <rect class="node" x="560" y="183" width="180" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="586" cy="215" r="16"/>
+  <g class="icon-pub icon-bold">
+    <path d="M586,209 v12 M580,215 h12"/>
+  </g>
+  <text class="t-title t-left" x="610" y="211">医療情報システム</text>
+  <text class="t-sub t-left" x="610" y="229">Tervise infosüsteem</text>
+
+  <!-- Bottom-right: state portal (public) -->
+  <rect class="node" x="425" y="318" width="180" height="64" rx="8"/>
+  <circle class="icon-bg-pub" cx="451" cy="350" r="16"/>
+  <g class="icon-pub">
+    <rect x="444" y="344" width="14" height="10" rx="1.5"/>
+    <path d="M448,357 h6"/>
+  </g>
+  <text class="t-title t-left" x="475" y="346">国のポータル</text>
+  <text class="t-sub t-left" x="475" y="364">eesti.ee</text>
+
+  <!-- Bottom-left: telecom operators (private) -->
+  <rect class="node" x="155" y="318" width="180" height="64" rx="8"/>
+  <circle class="icon-bg-priv" cx="181" cy="350" r="16"/>
+  <g class="icon-priv">
+    <path d="M181,349 v8"/>
+    <path d="M177,344 a5.5,5.5 0 0 0 0,8 M185,344 a5.5,5.5 0 0 1 0,8"/>
+    <circle cx="181" cy="348" r="1.2"/>
+  </g>
+  <text class="t-title t-left" x="205" y="346">通信事業者</text>
+  <text class="t-sub t-left" x="205" y="364">Telia・Elisa など</text>
+
+  <!-- Left: banks (private) -->
+  <rect class="node" x="20" y="183" width="180" height="64" rx="8"/>
+  <circle class="icon-bg-priv" cx="46" cy="215" r="16"/>
+  <g class="icon-priv">
+    <path d="M39,212 L46,207 L53,212 z"/>
+    <path d="M41,214 v6 M46,214 v6 M51,214 v6 M39,222 h14"/>
+  </g>
+  <text class="t-title t-left" x="70" y="211">銀行</text>
+  <text class="t-sub t-left" x="70" y="229">Swedbank・SEB など</text>
+
+  <!-- Legend -->
+  <circle class="icon-bg-pub" cx="306" cy="414" r="6"/>
+  <text class="t-sub t-left" x="318" y="418">公的機関</text>
+  <circle class="icon-bg-priv" cx="400" cy="414" r="6"/>
+  <text class="t-sub t-left" x="412" y="418">民間企業</text>
+</svg>

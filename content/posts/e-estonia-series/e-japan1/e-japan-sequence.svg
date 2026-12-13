@@ -1,0 +1,53 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 390" role="img" aria-label="年金機構の中間サーバが符号Aで照会し、情報提供ネットワークシステムが別表を確認して符号Bに変換して自治体の中間サーバに照会、副本からの回答を記録してから年金機構に返す。本人はマイナポータルから提供記録を確認できる。">
+  <defs>
+    <marker id="js-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="m-link" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Participants -->
+  <rect class="node" x="25" y="20" width="170" height="44" rx="6"/>
+  <text class="t-title" x="110" y="47">年金機構の中間サーバ</text>
+  <rect class="hl" x="235" y="20" width="190" height="44" rx="6"/>
+  <text class="t-title" x="330" y="47">情報提供NWシステム</text>
+  <rect class="node" x="465" y="20" width="170" height="44" rx="6"/>
+  <text class="t-title" x="550" y="47">自治体の中間サーバ</text>
+  <rect class="node" x="665" y="20" width="150" height="44" rx="6"/>
+  <text class="t-title" x="740" y="40">本人</text>
+  <text class="t-sub" x="740" y="56">マイナポータル</text>
+
+  <!-- Lifelines -->
+  <line class="lifeline" x1="110" y1="64" x2="110" y2="380"/>
+  <line class="lifeline hl-line" x1="330" y1="64" x2="330" y2="380"/>
+  <line class="lifeline" x1="550" y1="64" x2="550" y2="380"/>
+  <line class="lifeline" x1="740" y1="64" x2="740" y2="380"/>
+
+  <!-- 1. Query with code A -->
+  <line class="link" x1="110" y1="95" x2="328" y2="95" marker-end="url(#js-arrow)"/>
+  <text x="220" y="87">符号Aの人の所得情報を照会</text>
+
+  <!-- Check and convert -->
+  <rect class="note" x="245" y="110" width="170" height="50" rx="4"/>
+  <text class="t-sub" x="330" y="131">別表で認められたか確認</text>
+  <text class="t-data" x="330" y="150">符号A → 符号B に変換</text>
+
+  <!-- 2. Query with code B -->
+  <line class="link" x1="330" y1="190" x2="548" y2="190" marker-end="url(#js-arrow)"/>
+  <text x="440" y="182">符号Bの人の所得情報を照会</text>
+
+  <!-- 3. Answer from replica -->
+  <line class="reply" x1="550" y1="230" x2="332" y2="230" marker-end="url(#js-arrow)"/>
+  <text x="440" y="222">副本から回答</text>
+
+  <!-- Record -->
+  <rect class="note" x="245" y="245" width="170" height="32" rx="4"/>
+  <text class="t-sub" x="330" y="265">やり取りを記録</text>
+
+  <!-- 4. Answer back -->
+  <line class="reply" x1="330" y1="305" x2="112" y2="305" marker-end="url(#js-arrow)"/>
+  <text x="220" y="297">回答</text>
+
+  <!-- 5. Citizen checks the record -->
+  <line class="link" x1="740" y1="350" x2="332" y2="350" marker-end="url(#js-arrow)"/>
+  <text x="645" y="342">提供記録を確認</text>
+</svg>

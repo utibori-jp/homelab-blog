@@ -1,0 +1,17 @@
+{{- /*
+  Inline a hand-written SVG diagram from the page bundle so it follows the site theme.
+  Usage: {{< diagram src="x-road-architecture.svg" >}}
+         {{< diagram src="foo.svg" caption="..." >}}
+  Styling lives in assets/css/_custom.scss under `.diagram`.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src -}}
+<figure class="diagram-figure">
+  <div class="diagram-scroll">{{ .Content | safeHTML }}</div>
+  {{- with $.Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+{{- errorf "diagram shortcode: resource %q not found in %s" $src $.Page.File.Path -}}
+{{- end -}}

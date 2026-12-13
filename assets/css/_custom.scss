@@ -41,3 +41,96 @@
     }
   }
 }
+
+// Hand-written SVG diagrams inlined via the `diagram` shortcode (layouts/_shortcodes/diagram.html).
+// Colors are tokens so the same SVG follows the light/dark theme switch.
+.diagram-figure {
+  margin: 1.5rem 0;
+
+  figcaption {
+    font-size: 0.875rem;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+  }
+}
+
+.diagram-scroll {
+  overflow-x: auto;
+}
+
+.diagram {
+  --dg-fg: #1f2328;
+  --dg-muted: #5d6470;
+  --dg-panel: #f1f3f6;
+  --dg-panel-line: #d3d8df;
+  --dg-node: #ffffff;
+  --dg-node-line: #8a929e;
+  --dg-accent: #2f6fd6;
+  --dg-accent-soft: #e6eefb;
+  --dg-alt: #b7791f;
+  --dg-alt-soft: #fbf0dc;
+
+  [data-theme='dark'] & {
+    --dg-fg: #e4e6ea;
+    --dg-muted: #a0a7b2;
+    --dg-panel: #26292e;
+    --dg-panel-line: #3c4149;
+    --dg-node: #2e3238;
+    --dg-node-line: #79818d;
+    --dg-accent: #6ea2f5;
+    --dg-accent-soft: #24344f;
+    --dg-alt: #e0a54a;
+    --dg-alt-soft: #3a3020;
+  }
+
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  display: block;
+  font-family: inherit;
+
+  text {
+    fill: var(--dg-fg);
+    font-size: 12px;
+    text-anchor: middle;
+  }
+
+  .t-title { font-size: 13px; font-weight: 700; }
+  .t-sub { font-size: 11px; fill: var(--dg-muted); }
+  .t-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; fill: var(--dg-muted); }
+  .t-panel { text-anchor: start; font-size: 13px; font-weight: 700; }
+  .t-panel tspan.role { font-weight: 400; fill: var(--dg-muted); font-size: 11px; }
+  .t-data { fill: var(--dg-accent); font-weight: 700; }
+  .t-left { text-anchor: start; }
+  .t-alt { fill: var(--dg-alt); font-weight: 700; }
+
+  .panel { fill: var(--dg-panel); stroke: var(--dg-panel-line); }
+  .node { fill: var(--dg-node); stroke: var(--dg-node-line); stroke-width: 1.2; }
+  .hl { fill: var(--dg-accent-soft); stroke: var(--dg-accent); stroke-width: 1.5; }
+  .panel-dashed { fill: none; stroke: var(--dg-node-line); stroke-dasharray: 5 4; }
+  .note { fill: var(--dg-panel); stroke: var(--dg-panel-line); }
+  .lifeline { stroke: var(--dg-panel-line); stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .lifeline.hl-line { stroke: var(--dg-accent); }
+  .link { stroke: var(--dg-node-line); stroke-width: 1.6; fill: none; }
+  .reply { stroke: var(--dg-node-line); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .m-link { fill: var(--dg-node-line); }
+  .halo { fill: var(--dg-accent-soft); opacity: 0.55; }
+  .icon-bg-pub { fill: var(--dg-accent-soft); stroke: var(--dg-accent); stroke-width: 1; }
+  .icon-bg-priv { fill: var(--dg-alt-soft); stroke: var(--dg-alt); stroke-width: 1; }
+  .icon-pub, .icon-priv { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-pub { stroke: var(--dg-accent); }
+  .icon-priv { stroke: var(--dg-alt); }
+  .icon-pub circle[r="1.2"], .icon-priv circle[r="1.2"] { fill: var(--dg-alt); }
+  .icon-bold { stroke-width: 2.5; }
+  .risk { stroke: var(--dg-alt); stroke-width: 2; fill: none; }
+  .ghost { fill: none; stroke: var(--dg-node-line); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.7; }
+  .cross { stroke: var(--dg-alt); stroke-width: 2; stroke-linecap: round; }
+  .deco { stroke: var(--dg-panel-line); stroke-width: 2; stroke-linecap: round; fill: none; }
+  .divider { stroke: var(--dg-panel-line); stroke-width: 1; stroke-dasharray: 4 4; }
+  .key { fill: none; stroke: var(--dg-accent); stroke-width: 1.8; stroke-linecap: round; }
+  .m-alt { fill: var(--dg-alt); }
+  .data { stroke: var(--dg-accent); stroke-width: 2; fill: none; }
+  .trust { stroke: var(--dg-node-line); stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+  .m-data { fill: var(--dg-accent); }
+  .m-trust { fill: var(--dg-node-line); }
+}

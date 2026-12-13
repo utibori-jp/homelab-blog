@@ -1,0 +1,46 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-label="本人がeesti.eeを開くと、eesti.eeが各登録簿のfindUsageへその都度問い合わせ、結果を保存せずに表示する。閲覧履歴を集めたDBはない。">
+  <defs>
+    <marker id="aj-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-data" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="aj-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-link" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <!-- Citizen -->
+  <rect class="node" x="20" y="140" width="110" height="56" rx="6"/>
+  <text class="t-title" x="75" y="164">本人</text>
+  <text class="t-sub" x="75" y="182">ブラウザ</text>
+  <line class="link" x1="130" y1="168" x2="208" y2="168" marker-start="url(#aj-link)" marker-end="url(#aj-link)"/>
+  <text class="t-sub" x="169" y="158">開く・表示</text>
+
+  <!-- Portal -->
+  <rect class="hl" x="210" y="136" width="130" height="64" rx="6"/>
+  <text class="t-title" x="275" y="164">eesti.ee</text>
+  <text class="t-sub" x="275" y="184">国のポータル</text>
+
+  <!-- No central log DB -->
+  <line class="ghost" x1="275" y1="200" x2="275" y2="236"/>
+  <path class="ghost" d="M235,246 v40 a40,8 0 0 0 80,0 v-40 a40,8 0 0 0 -80,0 z"/>
+  <ellipse class="ghost" cx="275" cy="246" rx="40" ry="8"/>
+  <path class="cross" d="M265,258 l20,20 M285,258 l-20,20"/>
+  <text class="t-sub" x="275" y="316">閲覧履歴は保存しない</text>
+
+  <!-- Fan-out queries -->
+  <line class="data" x1="342" y1="168" x2="558" y2="60" marker-end="url(#aj-data)"/>
+  <line class="data" x1="342" y1="168" x2="558" y2="130" marker-end="url(#aj-data)"/>
+  <line class="data" x1="342" y1="168" x2="558" y2="200" marker-end="url(#aj-data)"/>
+  <line class="data" x1="342" y1="168" x2="558" y2="270" marker-end="url(#aj-data)"/>
+  <text class="t-data" x="455" y="172">都度問い合わせ</text>
+
+  <!-- Registries -->
+  <rect class="node" x="560" y="35" width="200" height="50" rx="6"/>
+  <text class="t-title" x="660" y="56">人口登録簿</text>
+  <text class="t-mono" x="660" y="74">findUsage</text>
+  <rect class="node" x="560" y="105" width="200" height="50" rx="6"/>
+  <text class="t-title" x="660" y="126">医療情報システム</text>
+  <text class="t-mono" x="660" y="144">findUsage</text>
+  <rect class="node" x="560" y="175" width="200" height="50" rx="6"/>
+  <text class="t-title" x="660" y="196">税務庁</text>
+  <text class="t-mono" x="660" y="214">findUsage</text>
+  <rect class="node" x="560" y="245" width="200" height="50" rx="6"/>
+  <text class="t-title" x="660" y="266">ほかの登録簿</text>
+  <text class="t-mono" x="660" y="284">findUsage</text>
+</svg>

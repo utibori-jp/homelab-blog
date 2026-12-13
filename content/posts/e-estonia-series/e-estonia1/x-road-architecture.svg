@@ -1,0 +1,74 @@
+<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 475" role="img" aria-label="X-Road では機関Aと機関BのSecurity Server同士が相互TLSで直接データをやり取りし、Central Serverは信頼の名簿を配布するだけで、データは経由しない。">
+  <defs>
+    <marker id="xr-arrow-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="m-data" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="xr-arrow-trust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="m-trust" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Central Server (top) -->
+  <rect class="node" x="360" y="30" width="160" height="56" rx="6"/>
+  <text class="t-title" x="440" y="54">Central Server</text>
+  <text class="t-mono" x="440" y="73">global configuration</text>
+
+  <!-- Organization panels -->
+  <rect class="panel" x="20" y="160" width="340" height="170" rx="10"/>
+  <text class="t-panel" x="36" y="185">機関A <tspan class="role" dx="4">Service Consumer</tspan></text>
+  <rect class="panel" x="520" y="160" width="340" height="170" rx="10"/>
+  <text class="t-panel" x="536" y="185">機関B <tspan class="role" dx="4">Service Provider</tspan></text>
+
+  <!-- Org A nodes -->
+  <rect class="node" x="40" y="215" width="110" height="70" rx="6"/>
+  <text x="95" y="254">業務システム</text>
+  <rect class="hl" x="210" y="205" width="134" height="90" rx="6"/>
+  <text class="t-title" x="277" y="236">Security Server</text>
+  <text class="t-sub" x="277" y="258">署名・タイムスタンプ</text>
+  <text class="t-mono" x="277" y="276">message log</text>
+
+  <!-- Org B nodes -->
+  <rect class="hl" x="536" y="205" width="134" height="90" rx="6"/>
+  <text class="t-title" x="603" y="236">Security Server</text>
+  <text class="t-sub" x="603" y="258">署名検証・権限確認</text>
+  <text class="t-mono" x="603" y="276">message log</text>
+  <path class="node" d="M730,215 v70 a55,9 0 0 0 110,0 v-70 a55,9 0 0 0 -110,0 z"/>
+  <ellipse class="node" cx="785" cy="215" rx="55" ry="9"/>
+  <text x="785" y="258">業務DB</text>
+
+  <!-- Trust Services (bottom) -->
+  <rect class="node" x="360" y="385" width="160" height="56" rx="6"/>
+  <text class="t-title" x="440" y="409">Trust Services</text>
+  <text class="t-sub" x="440" y="428">CA・タイムスタンプ局</text>
+
+  <!-- Trust relations (dashed) -->
+  <line class="trust" x1="410" y1="86" x2="277" y2="204" marker-end="url(#xr-arrow-trust)"/>
+  <line class="trust" x1="470" y1="86" x2="603" y2="204" marker-end="url(#xr-arrow-trust)"/>
+  <text class="t-sub" x="440" y="130">署名付きで配布</text>
+  <line class="trust" x1="277" y1="296" x2="409" y2="384" marker-end="url(#xr-arrow-trust)"/>
+  <line class="trust" x1="603" y1="296" x2="471" y2="384" marker-end="url(#xr-arrow-trust)"/>
+  <text class="t-sub" x="440" y="350">証明書・時刻の確認</text>
+
+  <!-- Data flow (solid, accent) -->
+  <line class="data" x1="150" y1="238" x2="208" y2="238" marker-end="url(#xr-arrow-data)"/>
+  <text class="t-data" x="180" y="229">① 照会</text>
+  <line class="data" x1="210" y1="262" x2="152" y2="262" marker-end="url(#xr-arrow-data)"/>
+  <text class="t-data" x="180" y="281">⑥ 結果</text>
+
+  <line class="data" x1="344" y1="238" x2="534" y2="238" marker-end="url(#xr-arrow-data)"/>
+  <text class="t-data" x="440" y="229">② リクエスト</text>
+  <line class="data" x1="536" y1="262" x2="346" y2="262" marker-end="url(#xr-arrow-data)"/>
+  <text class="t-data" x="440" y="281">⑤ レスポンス</text>
+  <text class="t-sub" x="440" y="302">相互TLSで直接</text>
+
+  <line class="data" x1="670" y1="238" x2="728" y2="238" marker-end="url(#xr-arrow-data)"/>
+  <text class="t-data" x="700" y="229">③ 取得</text>
+  <line class="data" x1="730" y1="262" x2="672" y2="262" marker-end="url(#xr-arrow-data)"/>
+  <text class="t-data" x="700" y="281">④ 応答</text>
+
+  <!-- Legend -->
+  <line class="data" x1="20" y1="462" x2="52" y2="462"/>
+  <text class="t-sub t-left" x="60" y="466">データの流れ</text>
+  <line class="trust" x1="150" y1="462" x2="182" y2="462"/>
+  <text class="t-sub t-left" x="190" y="466">信頼関係</text>
+</svg>

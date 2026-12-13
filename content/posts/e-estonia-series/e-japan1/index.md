@@ -99,47 +99,7 @@ repost:
 
 これらの組織が実際にどうシステムでつながっているかを図にすると、次のようになる。
 
-{{< mermaid >}}
----
-config:
-  flowchart:
-    wrappingWidth: 500
----
-graph TB
-    CARD["マイナンバーカード<br/>ICチップに電子証明書（取得は任意）"] -->|"公的個人認証（JPKI）<br/>インターネット経由"| MP["マイナポータル<br/>申請・自己情報表示・情報提供記録の確認"]
-
-    MP --> CORE["情報提供ネットワークシステム（コアシステム）<br/>機関別符号の生成・変換／情報提供記録の保存<br/>連携できる情報はマイナンバー法 別表で限定"]
-
-    CORE <--> LGWAN{{"LGWAN・政府共通NW<br/>インターネットから分離された行政専用ネットワーク"}}
-
-    LGWAN <-->|"符号A で照会"| MSRV
-    LGWAN <-->|"符号B で照会"| OSRV
-
-    subgraph muni["自治体（1700以上）"]
-        direction TB
-        MSRV["中間サーバ<br/>連携対象データの副本"] <--> MCORE
-        subgraph gc["ガバメントクラウド"]
-            MCORE[("基幹業務システム<br/>住民基本台帳・戸籍・地方税・国民健康保険など")]
-        end
-    end
-
-    subgraph other["自治体以外の機関"]
-        direction TB
-        OSRV["中間サーバ<br/>連携対象データの副本"] <--> OCORE[("既存システム<br/>年金機構・税務署など")]
-    end
-
-    classDef citizen fill:#d6e8fb,stroke:#4a90d9,color:#333
-    classDef gov fill:#ded5f7,stroke:#6b4fbb,color:#333
-    classDef data fill:#fde2c4,stroke:#e08a3c,color:#333
-    classDef relay fill:#c9e4de,stroke:#4a9b87,color:#333
-    classDef area fill:#f7f7f7,stroke:#bbb,color:#333
-    class CARD,MP citizen
-    class CORE,LGWAN gov
-    class MCORE,OCORE data
-    class MSRV,OSRV relay
-    class muni,other,gc area
-    style gc stroke-dasharray: 5 5
-{{< /mermaid >}}
+{{< diagram src="e-japan-architecture.svg" >}}
 
 実データは原則自治体が保有しており、機関をまたいだ連携を行う際には、情報提供ネットワークシステムが用いられる。以下では、図に出てくる要素を、本人確認の仕組み・データ連携の仕組み・基盤の共通化の順に見ていく。
 
@@ -171,26 +131,16 @@ graph TB
 符号が機関ごとに違っても、元をたどれば同じ一人の人間に紐づいていることに変わりはない。変換の層を一枚挟むだけで、なぜ安全だと言えるのか。
 
 ポイントは、紐づけをなくすことではなく、紐づけられる場所を一か所に限ることにある。連携のキーに共通の番号を使えば、機関同士が番号を指定するだけで互いのデータを取り寄せ、自由に突き合わせ（名寄せ）ができてしまう。機関別符号の下では、連携の場面で各機関が使えるのは自分の符号だけなので、単独では他機関のデータを指定して取り寄せられない。突き合わせるには必ず情報提供ネットワークシステムを通る必要があり、そこでは別表で認められたやり取りしか通らず、通ったやり取りはすべて記録される。加えて、符号はマイナンバーから計算されるものではないため、マイナンバーが漏れても符号は推測できない。紐づけの起点が一つであること自体は変わらない。ただ、その起点を使えるのは法律で決められた経路だけ、という形にしているわけだ。なお、守られているのはあくまで連携の経路であり、各機関のデータベースにはマイナンバー自体も保存されている。
+
+{{< diagram src="per-organization-codes.svg" >}}
+
 {{< /admonition >}}
 
 情報提供ネットワークシステムの通信は、自治体であれば[LGWAN（総合行政ネットワーク）](https://www.j-lis.go.jp/lgwan/about/cms_15039.html)、国の機関であれば政府共通ネットワークを経由する。LGWANは、自治体間、および国と自治体を結ぶ、インターネットから分離された行政専用のネットワークだ。
 
 ここまでの要素を、実際のやり取り1回に沿って並べてみる。年金機構が、ある人の所得情報を自治体に照会する場合はこうなる。
 
-{{< mermaid >}}
-sequenceDiagram
-    participant NENKIN as 年金機構の中間サーバ
-    participant CORE as 情報提供ネットワークシステム
-    participant MUNI as 自治体の中間サーバ
-    actor USER as 本人（マイナポータル）
-    NENKIN->>CORE: 符号Aの人の所得情報を照会
-    Note over CORE: 別表で認められたやり取りか確認<br/>符号A → 符号B に変換
-    CORE->>MUNI: 符号Bの人の所得情報を照会
-    MUNI-->>CORE: 副本から回答
-    Note over CORE: やり取りを記録
-    CORE-->>NENKIN: 回答
-    USER->>CORE: 自分の情報の提供記録を確認
-{{< /mermaid >}}
+{{< diagram src="e-japan-sequence.svg" >}}
 
 図の両端にいる中間サーバは、各機関が基幹システムの手前に置く連携の受け皿である。連携対象となるデータの副本をここに持たせ、照会には基幹システムを直接叩かずにこのサーバが応える。なお自治体の分は、各自治体が個別に立てるのではなく、J-LISが運用する中間サーバー・プラットフォームを全国で共同利用している。
 
