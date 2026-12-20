@@ -62,6 +62,9 @@ jobs:
           # use the environment variable HUGO_VERSION as the hugo version, if not set, use `latest`.
           hugo-version: ${{ vars.HUGO_VERSION || 'latest' }}
           extended: true
+      # LibSass was dropped from Hugo, so SCSS compilation needs Dart Sass
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
       - name: Hugo build
         run: hugo --gc --minify --logLevel info
       - name: Upload artifact
