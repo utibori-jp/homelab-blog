@@ -136,5 +136,3 @@ It works inside the house, but naturally it won't connect from outside. After re
 Through building this home lab, getting to face my home network head-on—something I rarely think about—was a really good learning experience.
 
 After all that trial and error, the moment I'd built the nodes and SSH finally went through was genuinely moving. It felt like I'd rediscovered a feeling I'd long forgotten, one I hadn't felt since the first time I SSH'd into something on my first project as a working adult.
-
-This article focused on building Proxmox, the VMs, and the networking, but the crucial question of "what am I actually running on top of this"—GitOps with ArgoCD, the Tailscale setup, and so on—I plan to write about in separate articles. I hope you'll join me next time.
