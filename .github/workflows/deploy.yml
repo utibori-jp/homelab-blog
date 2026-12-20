@@ -60,11 +60,9 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           # use the environment variable HUGO_VERSION as the hugo version, if not set, use `latest`.
-          hugo-version: ${{ vars.HUGO_VERSION || 'latest' }}
+          # Pinned: newer Hugo drops LibSass, which FixIt v0.4.x still needs
+          hugo-version: ${{ vars.HUGO_VERSION || '0.168.0' }}
           extended: true
-      # LibSass was dropped from Hugo, so SCSS compilation needs Dart Sass
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
       - name: Hugo build
         run: hugo --gc --minify --logLevel info
       - name: Upload artifact
