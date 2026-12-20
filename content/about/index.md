@@ -29,8 +29,8 @@ math:
 ## Interests / Topics
 
 - Cloud Native & Infrastructure
-  - Kubernetes (k3s) 
-  - IaC (Terraform, GitOps)
+  - AWS (Terraform, CloudFormation)
+  - Kubernetes (k3s, GitOps)
   - Proxmox
 - Security & Engineering
   - Cloud Native Security
